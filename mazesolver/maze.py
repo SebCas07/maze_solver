@@ -78,6 +78,20 @@ def find_cell(grid, ch):
             return (r, c)
     return None
 
+def render(grid, path): 
+    #Return the mae as one string with '*' marking the path 
+    #Only open cells ('') on the path become '*'; 'S', 'E' and walls are left as they are
+    #If path is None (no slolution) The maze comes back unchanged
+    #Rows are joined with '\\n' (no trailing newline)
+    #The grid itself is not modified 
+
+    rows = [list(row) for row in grid]
+    if path is not None: 
+        for r, c in path: 
+            if rows[r][c] == OPEN: 
+                rows[r][c] = "*"
+    return "\n".join("".join(row) for row in rows)
+
 def load_maze(filename):
     #This reads a maze file and returns the what parse_maze() has 
     with open(filename, encoding = "utf-8") as f: 
