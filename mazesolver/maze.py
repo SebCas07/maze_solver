@@ -68,6 +68,16 @@ def parse_maze(text):
         raise MazeError(f"maze must have exactly one 'E', found {exit_count}")
     return rows
 
+def find_cell(grid, ch): 
+    #Returns (row, col) of the first cell containing ch, or None
+    # 'first' means scanning rows top to bottom, and each row left to right
+    # Positions are 0-based so they index the grid directly 
+    for r, row in enumerate(grid): 
+        c = row.find(ch)
+        if c != -1: 
+            return (r, c)
+    return None
+
 def load_maze(filename):
     #This reads a maze file and returns the what parse_maze() has 
     with open(filename, encoding = "utf-8") as f: 

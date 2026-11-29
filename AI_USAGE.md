@@ -51,3 +51,8 @@ Prompt 3:
 AI was used in this prompt to inspect `structures/linked_queue.py` and existing
 unittest conventions, create `tests/test_linked_queue.py` with the last-item dequeue and
 re-enqueue regression test first, and document the work in this file.
+
+Prompt 4:
+AI was used in this prompt to inspect the maze package and fixture files, add
+`tests/test_solver.py` with a reusable valid-path assertion and solver behavior cases,
+and update this AI usage record.
