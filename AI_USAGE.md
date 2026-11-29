@@ -1,0 +1,29 @@
+Prompt 1: 
+    AI was used in this prompt to inspect the existing stack implementation, create the
+    `structures/stack.py` package and unittest coverage, preserve root-module compatibility,
+    and update this documentation.
+
+    Prompt Given: 
+        """
+        Task: Tests to write
+
+        in the file: tests/test_stack.py, use unittest 
+
+        Normal behavior:
+        A new stack is empty and has size 0.
+        Pushing 1, 2, 3 then popping three times returns 3, 2, 1.
+        peek() returns the top and leaves the size unchanged.
+        size() and is_empty() stay right through mixed pushes and pops.
+        to_list() is bottom to top and does not change the stack.
+
+        Boundary cases:
+        pop() and peek() on an empty stack raise EmptyStackError.
+        Push after the stack was emptied works.
+        A stack can hold None as an item.
+        100,000 pushes then 100,000 pops come out in reverse order.
+
+        Create the follwoing folder: structures and have stack.py be inside there, it should look like structures/stack.py
+        Update maze_solver/AI_USAGE.md with how AI is being used in this current prompt
+
+        DO NOT COMMIT ANYTHING!
+        """
