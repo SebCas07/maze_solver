@@ -2,7 +2,8 @@ import os
 import tempfile
 import unittest
 
-from mazesolver.maze import MazeError, load_maze, parse_maze
+from mazesolver.maze import MazeError, load_maze, parse_maze, render
+from mazesolver.solver import solve_bfs
 
 
 class MazeTests(unittest.TestCase):
@@ -83,6 +84,42 @@ class MazeTests(unittest.TestCase):
             r"maze must have exactly one 'E', found 2",
         ):
             parse_maze("SEE")
+
+    def test_example_maze_solver_path_produces_expected_picture(self):
+        filename = os.path.join(
+            os.path.dirname(os.path.dirname(__file__)),
+            "mazes",
+            "example.txt",
+        )
+        grid = load_maze(filename)
+
+        path = solve_bfs(grid).path
+        picture = render(grid, path)
+
+        self.assertEqual(
+            picture,
+            "#########\n"
+            "#S**#***#\n"
+            "# #*#*#*#\n"
+            "# #***#E#\n"
+            "#########",
+        )
+
+    def test_none_path_returns_maze_unchanged(self):
+        grid = ["S#", "#E"]
+
+        self.assertEqual(render(grid, None), "S#\n#E")
+
+    def test_render_never_overwrites_start_or_exit(self):
+        grid = ["S ", "#E"]
+        path = [(0, 0), (0, 1), (1, 1)]
+
+        self.assertEqual(render(grid, path), "S*\n#E")
+
+    def test_adjacent_start_and_exit_render_nothing_extra(self):
+        grid = parse_maze("SE")
+
+        self.assertEqual(render(grid, [(0, 0), (0, 1)]), "SE")
 
 
 if __name__ == "__main__":
