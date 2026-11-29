@@ -27,3 +27,22 @@ Prompt 1:
 
         DO NOT COMMIT ANYTHING!
         """
+
+Prompt 2:
+    AI was used in this prompt to inspect `maze.py` and the existing unittest conventions,
+    create `tests/test_maze.py` covering valid parsing and each maze validation error rule,
+    and update this AI usage record.
+
+    Prompt Given: 
+        """
+        Task: Create tests for maze
+
+        Create the following file: 
+        tests/test_maze.py
+
+        this will cover each error rule, like the stack tests
+
+        Update AI_USAGE.md
+
+        DO NOT COMMIT!
+        """
