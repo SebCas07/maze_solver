@@ -56,3 +56,9 @@ Prompt 4:
 AI was used in this prompt to inspect the maze package and fixture files, add
 `tests/test_solver.py` with a reusable valid-path assertion and solver behavior cases,
 and update this AI usage record.
+
+Prompt 5:
+AI was used in this prompt to update `tests/test_solver.py` for BFS and DFS comparisons,
+including shortest-path move counts, explored-cell invariants, the sealed ring, and sample
+maze comparisons. It also inspected the solver implementation and wired the missing queue
+import needed to run BFS.
