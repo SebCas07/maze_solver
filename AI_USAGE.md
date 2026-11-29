@@ -46,3 +46,8 @@ Prompt 2:
 
         DO NOT COMMIT!
         """
+
+Prompt 3:
+AI was used in this prompt to inspect `structures/linked_queue.py` and existing
+unittest conventions, create `tests/test_linked_queue.py` with the last-item dequeue and
+re-enqueue regression test first, and document the work in this file.
