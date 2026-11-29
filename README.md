@@ -1,4 +1,4 @@
-### MAZE SOLVER: Stacks and Queues in Practice By Sebastian Castro
+# MAZE SOLVER: Stacks and Queues in Practice By Sebastian Castro
 
 ## Overview
 
@@ -13,8 +13,8 @@ Depth-first search (DFS) uses a **stack**: it follows one corridor as deep as it
 -**Get the code:**
 
 ```
-git clone <repo url> 
-cd <repo folder>
+git clone https://github.com/SebCas07/maze_solver.git
+cd maze_solver
 ```
 
 All commands below are run from the project folder (the one that contains `mazesolver/`).
@@ -124,7 +124,7 @@ the code is split so that each layer depends onlu on the one below it: the gener
 ### LinkedQueue (BFS) 
 -**Stores:** cells in nodes linkd from front to back (`_head`, `_tail`, each node's `next`). 
 -**Why it fits:** BFS needs first-in, first-out so that cells leave in waves of equal distacne from `S`. Keeping nboth `_head` and `_tail` makes `enqueue` and `dequeue` O(1). 
-=**considered instead:** a Python `list` with `list.pop(0)`. Removing the front item **shifts every remianing item left, O(n) per dequeue**. Measured: emptying 50,000 items took 0.18 s with `list.pop(0)` vs 0.005 s with `dequeue`; at 100,000 items it was 0.74 s vs 0.010 s , so the list gre about 4x when the data doubles, while the linked queue grew 2x.
+-**considered instead:** a Python `list` with `list.pop(0)`. Removing the front item **shifts every remianing item left, O(n) per dequeue**. Measured: emptying 50,000 items took 0.18 s with `list.pop(0)` vs 0.005 s with `dequeue`; at 100,000 items it was 0.74 s vs 0.010 s , so the list gre about 4x when the data doubles, while the linked queue grew 2x.
 
 ### Dictionary `parents` (BFS) and set `visited` (DFS)
 
@@ -132,13 +132,13 @@ the code is split so that each layer depends onlu on the one below it: the gener
 -**Why it fits:** "have I seen this cell?" is asked for every neighbor of every cell. A dictionary or a set answer in O(1) on average (hashing). `parents` also records the route, so the path can be rebuilt without a second search. 
 -**Considered instead:** a list of visited cells. **`cell in some_list` checks items one by one, O(n) per visited check**, which would make the search O(V^2) overall. A 2-d grid of booleans would also be O(1), but it needs a seperate strucuture to remember parents. 
 
-These sets and dictionaries hold *positions for bookkeeping. The stack's and queue's items live only in their nodes; no `list`, `deque`, or `dict` stores them. 
+These sets and dictionaries hold *positions* for bookkeeping. The stack's and queue's items live only in their nodes; no `list`, `deque`, or `dict` stores them. 
 
 ## Invariants 
 
 -**LinkedStack:** `_size` always equals the number of nodes in the chain, `_top` is `None` exactly when the size is 0, and only `push` and `pop` change the chain. 
 -**LinkedQueue:** `_size` equals the number of nodes; `_head` is `None` exactly when `_tail` is `None` exactly when the size is 0; when the queue is not empty, `_tail.next` is `None`; only `enqueue` and `dequeue` change the chain. (The unit tests include the case that breaks most linked queues: dequeue the last item, then enqueue again, which requires `dequeue` to reset `_tail` to `None`.)
-=**BFS `parents`:** every key is a discovered cell; `parents[S]` is `None`; following `parents` from any key leads back to `S`. A cell is added when it is **enqueue**, so it enter the queue at most once. 
+-**BFS `parents`:** every key is a discovered cell; `parents[S]` is `None`; following `parents` from any key leads back to `S`. A cell is added when it is **enqueue**, so it enter the queue at most once. 
 -**DFS `visited`:** a cell is addede when it is **pushed**, so it is pushed at most once and the search always ends, even in mazes with loops. 
 
 ## Complexity 
@@ -168,7 +168,7 @@ There are **61 tests** in `tests/`. 57 run on a fresh checkout; the other 4 are 
 
 -**Normal cases:** stack LIFO order and queue FIFO order; `peek` leaving the strucuture unchanged; `size`/`is_empty` through mixed operations; `to_list` order; DFS and BFS path checked by a helper that confirms the path starts on `S`, ends on `E`, moves one step at a time and never touches a wall; exact rendered output; every `--algo` choice. 
 -**Boundary cases:** popping/peeking/dequeuing an empty structure; reusing a structure after empyting it (including the queue's `_tail` reset); `None` stored as an item; 100,000-item stack and queue runs; `S` right next to `E`; mazes with loops (the solver must not circle forever); mazes where `E` is unreachable
---**Invalid input:** non-string input, empty files, ragged rows, invalid characters (with row and column), wrong numbers of `S`/`E`, Windows `\r\n` line endings, missing files, a direcrtory passed as the file, non-UTF-8 files and an invalid `--algo` value. The CLI tests also check that erros go to stderr with exit code 1 and never show a traceback, including two tests that run `python -m mazesolver` as a real process. 
+-**Invalid input:** non-string input, empty files, ragged rows, invalid characters (with row and column), wrong numbers of `S`/`E`, Windows `\r\n` line endings, missing files, a direcrtory passed as the file, non-UTF-8 files and an invalid `--algo` value. The CLI tests also check that erros go to stderr with exit code 1 and never show a traceback, including two tests that run `python -m mazesolver` as a real process. 
 
 ## Limits
 
