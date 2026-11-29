@@ -127,3 +127,31 @@ picture, test `None` and adjacent `S`/`E` paths, and update this record.
 
        Do not commit anything
        """
+
+Prompt 7: AI was used to inspect the CLI entry point and argument parser, create
+`tests/test_cli.py` with redirected stdout and stderr coverage for normal, unsolvable,
+invalid-file, bad-character, and argument-error cases, and update this record.
+
+    Prompt Given:
+        """
+        Task: Create test
+
+        In the following file:
+        tests/test_cli.py
+
+        capture output with `contextlib.redirect_stdout` and `redirect_stderr`, using `io.StringIO`:
+
+        - **Normal:** `main([example_path, "--algo", "dfs"])` returns 0 and prints `Path found: 12 moves`. `--algo both` prints both a DFS and a BFS section. The open room shows 12 and 4 moves.
+        - **Unsolvable:** returns 0 and prints `No path exists`.
+        - **Invalid:** a nonexistent file returns 1 and stderr mentions the file name. A maze file with a bad character returns 1 and stderr names the problem. Make that file with `tempfile.TemporaryDirectory`. `--algo xyz` raises `SystemExit` with code 2, and so does running with no arguments (check with `assertRaises(SystemExit)`).
+
+        update AI_USAGE.md with this template:
+        """
+        Prompt 1: *How AI was used*
+
+            Prompt Given: *insert prompt given*
+
+        """
+
+        DO not commit anything
+        """
