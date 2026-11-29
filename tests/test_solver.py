@@ -2,7 +2,7 @@ import os
 import unittest
 
 from mazesolver.maze import load_maze, parse_maze
-from mazesolver.solver import solve_dfs
+from mazesolver.solver import solve_bfs, solve_dfs
 
 
 def assert_valid_path(test_case, grid, path):
@@ -41,13 +41,13 @@ class SolverTests(unittest.TestCase):
     def test_example_txt_gives_valid_path_with_12_moves(self):
         grid = load_maze(os.path.join(self.maze_directory, "example.txt"))
 
-        result = solve_dfs(grid)
+        result = solve_bfs(grid)
         path = result.path
 
         assert_valid_path(self, grid, path)
         self.assertEqual(len(path) - 1, 12)
 
-    def test_open_room_txt_gives_valid_path_with_12_moves(self):
+    def test_open_room_txt_gives_valid_path_with_4_moves(self):
         filename = os.path.join(self.maze_directory, "open_room.txt")
         with open(filename, encoding="utf-8") as maze_file:
             lines = [
@@ -57,30 +57,32 @@ class SolverTests(unittest.TestCase):
             ]
         grid = parse_maze("\n".join(lines))
 
-        result = solve_dfs(grid)
+        result = solve_bfs(grid)
         path = result.path
 
         assert_valid_path(self, grid, path)
-        self.assertEqual(len(path) - 1, 12)
+        self.assertEqual(len(path) - 1, 4)
 
-    def test_unsolvable_txt_returns_no_path(self):
+    def test_unsolvable_txt_returns_no_path_and_equal_exploration(self):
         grid = load_maze(os.path.join(self.maze_directory, "unsolvable.txt"))
 
-        result = solve_dfs(grid)
-        path = result.path
+        bfs = solve_bfs(grid)
+        dfs = solve_dfs(grid)
 
-        self.assertIsNone(path)
+        self.assertIsNone(bfs.path)
+        self.assertIsNone(dfs.path)
+        self.assertEqual(bfs.explored, dfs.explored)
 
     def test_start_next_to_exit_gives_one_move(self):
         grid = parse_maze("SE")
 
-        result = solve_dfs(grid)
+        result = solve_bfs(grid)
         path = result.path
 
         assert_valid_path(self, grid, path)
         self.assertEqual(len(path) - 1, 1)
 
-    def test_maze_with_loop_finishes_without_circling(self):
+    def test_sealed_ring_returns_no_path_with_14_explored(self):
         grid = parse_maze(
             "########\n"
             "#S     #\n"
@@ -90,9 +92,33 @@ class SolverTests(unittest.TestCase):
             "#E######\n"
             "########"
         )
-        result = solve_dfs(grid)
-        self.assertIsNone(result.path)
-        self.assertEqual(result.explored, 14)
+        bfs = solve_bfs(grid)
+        dfs = solve_dfs(grid)
+
+        self.assertIsNone(bfs.path)
+        self.assertIsNone(dfs.path)
+        self.assertEqual(bfs.explored, 14)
+        self.assertEqual(dfs.explored, 14)
+
+    def test_bfs_moves_is_never_greater_than_dfs_on_sample_mazes(self):
+        filenames = (
+            "example.txt",
+            "open_room.txt",
+            "unsolvable.txt",
+            "deadends.txt",
+        )
+
+        for filename in filenames:
+            with self.subTest(filename=filename):
+                grid = load_maze(os.path.join(self.maze_directory, filename))
+                bfs = solve_bfs(grid)
+                dfs = solve_dfs(grid)
+
+                if bfs.path is None:
+                    self.assertIsNone(dfs.path)
+                else:
+                    self.assertIsNotNone(dfs.path)
+                    self.assertLessEqual(bfs.moves, dfs.moves)
 
 
 if __name__ == "__main__":
