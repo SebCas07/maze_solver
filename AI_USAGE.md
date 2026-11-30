@@ -155,3 +155,28 @@ invalid-file, bad-character, and argument-error cases, and update this record.
 
         DO not commit anything
         """
+
+Prompt 8: *How AI was used*
+
+AI was used to test maze animation frames, callback behavior, and solver result
+consistency, then connect the existing CLI animation flags to solver callbacks.
+Animation tests use a zero-second delay.
+
+    Prompt Given:
+        """
+        Task: Create/run test
+
+        Test `render_frame` on a tiny maze. Test that the callback receives the start cell first.
+        Test that the solver's result is identical with and without a callback. Run animation tests
+        with `--delay 0` so they stay fast.
+
+        update AI_USAGE.md with this template:
+        """
+        Prompt 1: *How AI was used*
+
+            Prompt Given: *insert prompt given*
+
+        """
+
+        Do not commit anything
+        """

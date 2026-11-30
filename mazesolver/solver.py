@@ -68,6 +68,8 @@ def solve_dfs(grid, on_step = None):
                 visited.add((nr, nc))
                 stack.push((nr, nc))
                 max_size = max(max_size, stack.size())
+                if on_step is not None:
+                    on_step((nr, nc))
                 break
         else: 
             #The loop ran to the end without 'break' so no neighbor was pushed
@@ -113,6 +115,8 @@ def solve_bfs(grid, on_step=None):
                 parents[neighbor] = cell
                 queue.enqueue(neighbor)
                 max_size = max(max_size, queue.size())
+                if on_step is not None:
+                    on_step(neighbor)
     return SolveResult(None, len(parents), max_size)
 
 def _rebuild_path(parents, goal): 

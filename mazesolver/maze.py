@@ -98,10 +98,11 @@ def render_frame(grid, explored, current):
     rows = [list(row) for row in grid] 
     for r, c in explored: 
         if rows [r][c] == OPEN: 
-            rows[r][c] = explored
+            rows[r][c] = "*"
     if current is not None: 
         r, c = current
-        rows[r][c] = current
+        if grid[r][c] == OPEN:
+            rows[r][c] = "@"
     return "\n".join("".join(row) for row in rows)
 
 def load_maze(filename):

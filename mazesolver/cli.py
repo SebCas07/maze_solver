@@ -91,7 +91,15 @@ def main(argv=None):
     blocks = []
     for name in names: 
         title, solver, container = ALGORITHMS[name]
-        blocks.append(format_result(title, grid, solver(grid), container))
+        on_step = make_animator(grid, args.delay) if args.animate else None
+        blocks.append(
+            format_result(
+                title,
+                grid,
+                solver(grid, on_step=on_step),
+                container,
+            )
+        )
 
     print("\n\n".join(blocks))
     return 0 
