@@ -91,6 +91,8 @@ def main(argv=None):
     blocks = []
     for name in names: 
         title, solver, container = ALGORITHMS[name]
+        if args.animate: 
+            print(CLEAR_SCREEN, end = "")
         on_step = make_animator(grid, args.delay) if args.animate else None
         blocks.append(
             format_result(
