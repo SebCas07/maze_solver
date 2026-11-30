@@ -2,8 +2,16 @@
 
 import argparse
 import sys
+import os
+import time
 
-from mazesolver.maze import MazeError, load_maze, render
+from mazesolver.maze import MazeError, load_maze, render, render_frame
+
+#erase the screen, cursor to top left
+CLEAR_SCREEN = "\033[2J\033[H"
+#cursor to top left 
+CURSOR_HOME = "\033[H"
+
 from mazesolver.solver import solve_bfs, solve_dfs
 
 #algo choice (header title, solver, what holds the frontier)
@@ -27,6 +35,28 @@ def format_result(title, grid, result, container):
                       f"Max {container} size: {result.max_size}", 
                       ])
 
+def make_animator(grid, delay): 
+    #Returns an on_step callback that draws each search step. 
+    explored = set()
+
+    def on_step(cell): 
+        explored.add(cell)
+        print(CURSOR_HOME, end="")
+        print(render_frame(grid, explored, cell), flush = True) 
+        time.sleep(delay)
+
+    return on_step
+
+def non_negative_float(text): 
+    #argparse type for --delay: a number of seconds, 0 or more 
+    try: 
+        value = float(text)
+    except ValueError: 
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}")
+    if value < 0: 
+        raise argparse.ArgumentTypeError("must be 0 or more")
+    return value
+
 def build_parser(): 
     parser = argparse.ArgumentParser(
         prog="python -m mazesolver", 
@@ -36,7 +66,13 @@ def build_parser():
                          help = "Path to a maze .txt file") 
     parser.add_argument("--algo", 
                         choices=("dfs", "bfs", "both"), 
-                        default = "both", help = "which solver(s) to run (default: both)")
+                        default = "both", help = "which solver(s) to run (default: both)"
+                        )
+    parser.add_argument("--animate", action = "store_true", 
+                        help = "draw the search step by step in the terminal")
+    parser.add_argument("--delay", type = non_negative_float, default=0.05,
+                        help = "seconds between anumation frames" 
+                                "(default: 0.05; only used with --animate)")
     return parser
 
 def main(argv=None):

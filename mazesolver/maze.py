@@ -92,6 +92,18 @@ def render(grid, path):
                 rows[r][c] = "*"
     return "\n".join("".join(row) for row in rows)
 
+def render_frame(grid, explored, current): 
+    #Returns the animation frame as text
+
+    rows = [list(row) for row in grid] 
+    for r, c in explored: 
+        if rows [r][c] == OPEN: 
+            rows[r][c] = explored
+    if current is not None: 
+        r, c = current
+        rows[r][c] = current
+    return "\n".join("".join(row) for row in rows)
+
 def load_maze(filename):
     #This reads a maze file and returns the what parse_maze() has 
     with open(filename, encoding = "utf-8") as f: 
