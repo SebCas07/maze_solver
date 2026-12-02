@@ -24,7 +24,7 @@ All commands below are run from the project folder (the one that contains `mazes
 ```
 python -m mazesolver MAZE_FILE [--algo {dfs, bfs, both}]
 ```
-`--algo` defaults to `both`. Exit codes: `0` = solved (imcluding "no path exists"), `1` = the maze file could not be read or is not a valid maze (a one-line `Error: ...` goes to stderr), `2` = bad command-line arguments. 
+`--algo` defaults to `both`. Exit codes: `0` = solved (including "no path exists"), `1` = the maze file could not be read or is not a valid maze (a one-line `Error: ...` goes to stderr), `2` = bad command-line arguments. 
 
 ### Both algorithms on the open room 
 
@@ -81,16 +81,6 @@ Path found: 12 moves
 Cells explored: 13
 Max stack size: 13
 ```
-
-### An unsolvable maze
-
-```
-python -m mazesolver mazes/unsolvable.txt
-```
-
-<!-- TODO: paste the real output here once mazes/unsolvable.txt is in the repo. -->
-Each algorithm prints the maze unchanged (no `*`), then `No path exists`, its `Cells explored` and its `Max stack size` / `Max queue size`. The program exits with code `0`, because "no path" is a valid answer, not an error 
-
 ### Maze file format
 A rectangle of four character: `#` wall, space = open, `S` start (exactly one), `E` exit (exactly one). Moves go up, down, left and right. Invalid files are rejected with the row and column of the problem, e.g. `Error: invalid character `x` at row 3, column 2`
 
@@ -111,11 +101,11 @@ mazes/
     open_room.txt  (example.txt, unsolvable.txt)
 ```
 
-the code is split so that each layer depends onlu on the one below it: the general-purpose data structures in `structures/` know nothing about mazes, the maze logic in `mazesolver/` knows nothing about the command line except in `cli.py`, and each part can be tested on its own. 
+the code is split so that each layer depends only on the one below it: the general-purpose data structures in `structures/` know nothing about mazes, the maze logic in `mazesolver/` knows nothing about the command line except in `cli.py`, and each part can be tested on its own. 
 
-## DAta strcutures and why I chose Item 
+## Data strcutures and why I chose Item 
 
-### LnikedStack (DFS, and rebuilding the BFS path) 
+### LinkedStack (DFS, and rebuilding the BFS path) 
 
 -**Stores:** `(row, col)` cells in nodes linked from the top down (`_top`, each node's `below`). 
 -**Why it fits:** DFS needs last-in, first-out. The stack holds exactly the trail from `S` to the current cell, so when `E` reaches the top, the stack (bottom to top) *is* the path. The stack also **reverses the BFS path**: BFS follows parent links from `E` back to `S`, which is backwards; pushing each cell and then popping them all gives the path start first. 
@@ -123,7 +113,7 @@ the code is split so that each layer depends onlu on the one below it: the gener
 
 ### LinkedQueue (BFS) 
 -**Stores:** cells in nodes linkd from front to back (`_head`, `_tail`, each node's `next`). 
--**Why it fits:** BFS needs first-in, first-out so that cells leave in waves of equal distacne from `S`. Keeping nboth `_head` and `_tail` makes `enqueue` and `dequeue` O(1). 
+-**Why it fits:** BFS needs first-in, first-out so that cells leave in waves of equal distance from `S`. Keeping both `_head` and `_tail` makes `enqueue` and `dequeue` O(1). 
 -**considered instead:** a Python `list` with `list.pop(0)`. Removing the front item **shifts every remianing item left, O(n) per dequeue**. Measured: emptying 50,000 items took 0.18 s with `list.pop(0)` vs 0.005 s with `dequeue`; at 100,000 items it was 0.74 s vs 0.010 s , so the list gre about 4x when the data doubles, while the linked queue grew 2x.
 
 ### Dictionary `parents` (BFS) and set `visited` (DFS)

@@ -55,6 +55,16 @@ class CliTests(unittest.TestCase):
         self.assertIn("Path found: 12 moves", dfs_section)
         self.assertIn("Path found: 4 moves", bfs_section)
 
+    def test_animation_runs_with_zero_delay(self):
+        code, stdout, stderr = self.run_main(
+            [self.example_path, "--algo", "dfs", "--animate", "--delay", "0"]
+        )
+
+        self.assertEqual(code, 0)
+        self.assertEqual(stderr, "")
+        self.assertIn("Path found: 12 moves", stdout)
+        self.assertIn("@", stdout)
+
     def test_unsolvable_prints_no_path(self):
         code, stdout, stderr = self.run_main(
             [self.unsolvable_path, "--algo", "both"]

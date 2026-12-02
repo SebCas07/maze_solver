@@ -120,6 +120,35 @@ class SolverTests(unittest.TestCase):
                     self.assertIsNotNone(dfs.path)
                     self.assertLessEqual(bfs.moves, dfs.moves)
 
+    def test_solver_callback_receives_start_cell_first(self):
+        grid = parse_maze("SE")
+
+        for solve in (solve_bfs, solve_dfs):
+            with self.subTest(solver=solve.__name__):
+                visited = []
+                solve(grid, on_step=visited.append)
+
+                self.assertEqual(visited[0], (0, 0))
+
+    def test_solver_result_is_unchanged_with_callback(self):
+        grid = parse_maze("#####\n#S E#\n#####")
+
+        for solve in (solve_bfs, solve_dfs):
+            with self.subTest(solver=solve.__name__):
+                result_without_callback = solve(grid)
+                callback_cells = []
+                result_with_callback = solve(grid, on_step=callback_cells.append)
+
+                self.assertEqual(result_with_callback.path, result_without_callback.path)
+                self.assertEqual(
+                    result_with_callback.explored,
+                    result_without_callback.explored,
+                )
+                self.assertEqual(
+                    result_with_callback.max_size,
+                    result_without_callback.max_size,
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

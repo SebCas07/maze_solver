@@ -2,7 +2,7 @@ import os
 import tempfile
 import unittest
 
-from mazesolver.maze import MazeError, load_maze, parse_maze, render
+from mazesolver.maze import MazeError, load_maze, parse_maze, render, render_frame
 from mazesolver.solver import solve_bfs
 
 
@@ -120,6 +120,13 @@ class MazeTests(unittest.TestCase):
         grid = parse_maze("SE")
 
         self.assertEqual(render(grid, [(0, 0), (0, 1)]), "SE")
+
+    def test_render_frame_on_tiny_maze(self):
+        grid = ["#####", "#S E#", "#####"]
+
+        frame = render_frame(grid, {(1, 1), (1, 2)}, (1, 2))
+
+        self.assertEqual(frame, "#####\n#S@E#\n#####")
 
 
 if __name__ == "__main__":

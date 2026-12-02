@@ -31,7 +31,7 @@ class SolveResult:
     def __repr__(self):
         return (f"SolveResult(moves={self.moves}, explored={self.explored}, " f"max_size={self.max_size})")
 
-def solve_dfs(grid): 
+def solve_dfs(grid, on_step = None): 
     #Depth first search with a LinkedStack. 
     #How it works: 
     #Push S and mark it visited 
@@ -51,6 +51,8 @@ def solve_dfs(grid):
     stack = LinkedStack()
     visited = {start} 
     stack.push(start)
+    if on_step is not None: 
+        on_step(start)
     max_size = 1
 
     while not stack.is_empty(): 
@@ -66,6 +68,8 @@ def solve_dfs(grid):
                 visited.add((nr, nc))
                 stack.push((nr, nc))
                 max_size = max(max_size, stack.size())
+                if on_step is not None:
+                    on_step((nr, nc))
                 break
         else: 
             #The loop ran to the end without 'break' so no neighbor was pushed
@@ -74,7 +78,7 @@ def solve_dfs(grid):
 
     return SolveResult(None, len(visited), max_size)
 
-def solve_bfs(grid): 
+def solve_bfs(grid, on_step=None): 
     #breadth-first search with a LinkedQueue which finds the shortes path
     #How it works: 
     #cells leabe the queue in waves of equal distance from S (all the 0s, 
@@ -92,6 +96,8 @@ def solve_bfs(grid):
     parents = {start: None} 
     max_size = 1 
     queue.enqueue(start)
+    if on_step is not None: 
+        on_step(start)
 
     while not queue.is_empty(): 
         cell = queue.dequeue()
@@ -109,6 +115,8 @@ def solve_bfs(grid):
                 parents[neighbor] = cell
                 queue.enqueue(neighbor)
                 max_size = max(max_size, queue.size())
+                if on_step is not None:
+                    on_step(neighbor)
     return SolveResult(None, len(parents), max_size)
 
 def _rebuild_path(parents, goal): 
